@@ -1,4 +1,4 @@
-# Tablet surface inspection
+<img width="865" height="577" alt="image" src="https://github.com/user-attachments/assets/2c1c4044-278e-43e1-bca2-dab624b418c7" /># Tablet surface inspection
 
 Python + OpenCV + NumPy, using traditional image processing only. Detects **Broken / Chipped**, **Crack**, and **Stain / Discoloration** on located tablets/capsules. No neural network, pretrained model, model download, or online inference is used.
 
@@ -6,17 +6,17 @@ Python + OpenCV + NumPy, using traditional image processing only. Detects **Brok
 ### Original vs. Final Result
 | Original Image | Final Result |
 |:---:|:---:|
-| ![Original](assets/original.png) | ![Result](assets/result.png) |
+| ![Original](raw_images/pic_01.png) | ![Result](results/result_01/final.png) |
 <p align="center">
-  <img src="assets/intermediate1.png" width="30%" />
-  <img src="assets/intermediate2.png" width="30%" />
-  <img src="assets/intermediate3.png" width="30%" />
+  <img src="results/result_01/intermediate/background_residual.png" width="30%" />
+  <img src="results/result_01/intermediate/segmentation.png" width="30%" />
+  <img src="results/result_01/intermediate/stain_response.png" width="30%" />
 </p>
 
 <p align="center">
-  <b>Preprocessing</b> &nbsp;&nbsp;&nbsp;&nbsp;
+  <b>Background Residual</b> &nbsp;&nbsp;&nbsp;&nbsp;
   <b>Segmentation</b> &nbsp;&nbsp;&nbsp;&nbsp;
-  <b>Defect Analysis</b>
+  <b>Stain</b>
 </p>
 
 ## Run it
