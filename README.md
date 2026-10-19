@@ -1,5 +1,5 @@
 # Tablet surface inspection
-
+*This is for CNSCC.322: Computer Vision coursework of Lancaster University.*
 Python + OpenCV + NumPy, using traditional image processing only. Detects **Broken / Chipped**, **Crack**, and **Stain / Discoloration** on located tablets/capsules. No neural network, pretrained model, model download, or online inference is used.
 
 ## Demo
