@@ -10,15 +10,15 @@ Python + OpenCV + NumPy, using traditional image processing only. Detects **Brok
 <table>
   <tr>
     <td align="center">
-      <img src="results/result_01/intermediate/background_residual.png" width="250"><br>
+      <img src="results/result_01/intermdediate/background_residual.png" width="250"><br>
       <b>Background Residual</b>
     </td>
     <td align="center">
-      <img src="results/result_01/intermediate/segmentation.png" width="250"><br>
+      <img src="results/result_01/intermdediate/segmentation.png" width="250"><br>
       <b>Segmentation</b>
     </td>
     <td align="center">
-      <img src="results/result_01/intermediate/stain_response.png" width="250"><br>
+      <img src="results/result_01/intermdediate/stain_response.png" width="250"><br>
       <b>Stain Response</b>
     </td>
   </tr>
