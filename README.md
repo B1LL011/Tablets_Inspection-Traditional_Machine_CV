@@ -2,7 +2,7 @@
 
 Python + OpenCV + NumPy, using traditional image processing only. Detects **Broken / Chipped**, **Crack**, and **Stain / Discoloration** on located tablets/capsules. No neural network, pretrained model, model download, or online inference is used.
 
-This revision addresses the failed `pic_02.jpg` run on granite. The first version assumed a smooth background and often found just a colored capsule cap. The revised run locates **32/32 provisionally labelled objects**, including complete capsules. It still misses the small stain on the chipped pink tablet. Crowded `pic_03.jpg` remains uncertain: **17/19 objects match the provisional boxes**, and all crowded-scene regions request review. See [VALIDATION.md](VALIDATION.md) for the measured errors and annotation caveats.
+## Demo
 
 ## Run it
 
