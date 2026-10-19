@@ -3,6 +3,21 @@
 Python + OpenCV + NumPy, using traditional image processing only. Detects **Broken / Chipped**, **Crack**, and **Stain / Discoloration** on located tablets/capsules. No neural network, pretrained model, model download, or online inference is used.
 
 ## Demo
+### Original vs. Final Result
+| Original Image | Final Result |
+|:---:|:---:|
+| ![Original](assets/original.png) | ![Result](assets/result.png) |
+<p align="center">
+  <img src="assets/intermediate1.png" width="30%" />
+  <img src="assets/intermediate2.png" width="30%" />
+  <img src="assets/intermediate3.png" width="30%" />
+</p>
+
+<p align="center">
+  <b>Preprocessing</b> &nbsp;&nbsp;&nbsp;&nbsp;
+  <b>Segmentation</b> &nbsp;&nbsp;&nbsp;&nbsp;
+  <b>Defect Analysis</b>
+</p>
 
 ## Run it
 
