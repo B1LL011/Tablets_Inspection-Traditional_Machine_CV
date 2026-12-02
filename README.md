@@ -35,9 +35,8 @@ python inspect_tablets.py examples/coursework/pic_02.jpg --output results/revisi
 To create an isolated environment:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe inspect_tablets.py examples/coursework/pic_02.jpg --debug --show
+python -m pip install -r requirements.txt
+python inspect_tablets.py examples/coursework/pic_02.jpg --debug --show
 ```
 
 Use Python 3.10+. If `python` opens the Microsoft Store, use an installed interpreter such as `python3.14` for the first command, or use your activated Conda environment. `run_demo.ps1` also creates a project-local environment when needed and runs the original sample. No global Python environment was modified during this revision.
@@ -77,17 +76,6 @@ Each inspected image produces:
 
 `no_defect_detected` means that no defect rule fired. `review` means that an outline, seam, split, or occlusion prevents a complete decision. Review reasons can also accompany a defective object. `inspection_complete: false` identifies incomplete inspection. In a crowded scene, the displayed count is a number of **provisional regions**, not a verified physical object count. Hidden surfaces cannot be inspected from one view.
 
-## What changed
-
-1. **Background selection.** A border-texture measurement chooses between the previous smooth-background method and the new foreground method. `--segmentation` or JSON config can override it.
-2. **Textured foreground.** Brightness relative to the background border and Lab chroma distance form separate masks. Closing connects small gaps and opening removes small background fragments. This recovers white tablets and both halves of capsules on granite.
-3. **Refinement.** Automatically seeded GrabCut uses lightness, saturation and local texture as its three features on textured backgrounds. Color alone had confused dark capsule edges with the stone.
-4. **Crowded scenes.** Circle-boundary support, per-image color clustering, capsule-half pairing and marker-based watershed produce provisional regions. They do not reconstruct hidden material. Uncertain boundaries request review.
-5. **Chips.** Convex-hull deficits, normalized notch depth, perimeter convexity and robust ellipse support describe the outline. Color-seam and occlusion checks reduce false chips from manufactured joints and covered edges. The ellipse fallback is restricted to round/moderately elliptical shapes.
-6. **Cracks versus score grooves.** Black-hat responses are checked for length, thinness, centerline irregularity, contrast and local chromatic evidence. Paired straight groove edges help avoid reporting manufactured score lines as cracks or stains. Some straight fractures and deep score grooves remain ambiguous without product information.
-7. **Stains.** Robust Lab surface fits and a hue-direction reference find localized and broader discoloration. Capsule color zones require spatial separation and an elongated shape, reducing confusion between legitimate two-tone halves and brown stains. Occluded regions do not use darkness alone as stain evidence because neighboring objects cast shadows.
-
-Kernel sizes are fractions of image/object dimensions, rounded to odd integers. There are no image-coordinate rules, fixed expected object counts, saved image templates, or classifier branches keyed to filenames. K-means fits input-image colors; it is not a pretrained vision model.
 
 ## Configuration
 
@@ -145,9 +133,5 @@ Allowed defect strings are exactly `Broken / Chipped`, `Crack`, and `Stain / Dis
 `evaluate.py` uses greedy one-to-one box matching at IoU >= 0.5, reports unmatched boxes/missed objects, and calculates multi-label defect precision/recall/F1. Review flags alone are not counted as a defect. The JSON lists individual errors; always inspect them alongside aggregate scores.
 
 ## Limits and reference
-
-The original photo, the two coursework photographs, and their transformations were used during development. No independent held-out set of real photos was supplied. Heavy occlusion still merges, fragments or misplaces some regions. Small rim stains can be missed. Strong printing, camouflage, deep score grooves, non-tablet clutter, extreme lighting, and uniform discoloration without a known-good reference need further validation. Reacquire separated objects when the program requests review.
-
-The second original attachment, `examples/annotated_reference.png`, contains drawn answers and a different arrangement. It is kept for visual reference; run inspection on raw photos rather than images already marked with boxes/text.
 
 This revision was informed by the user's linked [Industrial Object Defect Detection project](https://github.com/Aryankr0711/Industrial-Object-Defect-Detection-using-Image-processing). [REFERENCE.md](REFERENCE.md) explains which ideas were adapted and why its single-component circle assumptions do not directly cover this coursework. The implementation remains original Python/OpenCV code; no source repository code is executed or downloaded at runtime.
